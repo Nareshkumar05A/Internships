@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "jest",
+    "test:connection": "node src/scripts/testConnection.js",
+    "seed": "node src/scripts/seedData.js",
+    "create-indexes": "node src/scripts/createIndexes.js",
+    "db:health": "node src/scripts/testConnection.js",
+    "db:reset": "npm run db:drop && npm run seed",
+    "db:drop": "node src/scripts/dropDatabase.js"
+  }
+}

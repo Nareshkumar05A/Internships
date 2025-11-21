@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .success { color: #10B981; }
+        .error { color: #EF4444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 TaskFlow Manual Test</h1>
+        <p>This is a simple HTML test to verify the server is working.</p>
+        
+        <div id="status">
+            <h2>Server Status: <span id="status-text">Checking...</span></h2>
+        </div>
+        
+        <div style="margin: 2rem 0;">
+            <button onclick="testBackend()" style="padding: 1rem 2rem; font-size: 1.1rem; background: #3B82F6; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                Test Backend Connection
+            </button>
+        </div>
+        
+        <div id="result" style="display: none; background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 6px; margin: 1rem 0;"></div>
+    </div>
+
+    <script>
+        async function testBackend() {
+            const statusText = document.getElementById('status-text');
+            const resultDiv = document.getElementById('result');
+            
+            statusText.textContent = 'Testing...';
+            statusText.className = '';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/health');
+                const data = await response.json();
+                
+                statusText.textContent = '✅ Connected';
+                statusText.className = 'success';
+                
+                resultDiv.innerHTML = `
+                    <h3 class="success">Backend is working! 🎉</h3>
+                    <pre style="text-align: left; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 4px; overflow-x: auto;">${JSON.stringify(data, null, 2)}</pre>
+                `;
+                resultDiv.style.display = 'block';
+                
+            } catch (error) {
+                statusText.textContent = '❌ Disconnected';
+                statusText.className = 'error';
+                
+                resultDiv.innerHTML = `
+                    <h3 class="error">Backend connection failed</h3>
+                    <p>Error: ${error.message}</p>
+                    <p>Make sure the backend is running on port 5000</p>
+                `;
+                resultDiv.style.display = 'block';
+            }
+        }
+        
+        // Test automatically on page load
+        setTimeout(testBackend, 1000);
+    </script>
+</body>
+</html>
